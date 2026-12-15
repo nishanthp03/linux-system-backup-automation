@@ -55,8 +55,6 @@ Backup Storage (/backup/archives)
    Retention Cleanup     Manual Restore      Backup Logs
 ```
 
-![Backup architecture](diagrams/Architecture.png)
-
 Logging occurs throughout script execution. Retention runs after successful archive creation.
 
 ## Project Configuration
@@ -152,13 +150,8 @@ sudo cat /tmp/backup-restore/source/linux.txt
 
 
 ## Screenshots
+<img width="940" height="566" alt="image" src="https://github.com/user-attachments/assets/f44e7daa-e29f-467d-99ed-7e30ba304b53" />
 
-Add your own screenshots to the screenshots directory.
-
-<!-- ![Execute Backup Manually](screenshots/07-step.png) -->
-<!-- ![Test Backup Restoration](screenshots/09-step.png) -->
-<!-- ![Schedule Automatic Backups](screenshots/11-step.png) -->
-<!-- ![Final Verification](screenshots/15-step.png) -->
 
 ## Troubleshooting
 
