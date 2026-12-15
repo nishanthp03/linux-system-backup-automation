@@ -53,8 +53,6 @@ whoami
 
 **Expected result:** Rocky Linux 9 and root.
 
-<!-- ![Verify Rocky Linux Environment](screenshots/01-step.png) -->
-
 ## Step 2 - Install Required Packages
 
 Update packages and install the required utilities. An empty crontab may report no crontab for root.
@@ -69,8 +67,6 @@ crontab -l
 
 **Expected result:** tar and gzip version information.
 
-<!-- ![Install Required Packages](screenshots/02-step.png) -->
-
 ## Step 3 - Create Project Directories
 
 Create source, archive and log directories. Restrict access to backup and log directories.
@@ -82,8 +78,6 @@ ls -R /backup
 ```
 
 **Expected result:** source and archives directories.
-
-<!-- ![Create Project Directories](screenshots/03-step.png) -->
 
 ## Step 4 - Create Sample Files
 
@@ -98,8 +92,6 @@ ls -R /backup/source
 ```
 
 **Expected result:** linux.txt, project.txt and config/network.txt.
-
-<!-- ![Create Sample Files](screenshots/04-step.png) -->
 
 ## Step 5 - Create the Bash Backup Script
 
@@ -143,8 +135,6 @@ echo "========================================"
 
 **Expected result:** Script saved at /usr/local/bin/backup.sh.
 
-<!-- ![Create the Bash Backup Script](screenshots/05-step.png) -->
-
 ## Step 6 - Configure Script Permissions
 
 Restrict execution to the owner and check syntax.
@@ -156,8 +146,6 @@ bash -n /usr/local/bin/backup.sh
 ```
 
 **Expected result:** Permissions -rwx------; no syntax errors.
-
-<!-- ![Configure Script Permissions](screenshots/06-step.png) -->
 
 ## Step 7 - Execute Backup Manually
 
@@ -173,8 +161,6 @@ tar -tzf "$LATEST"
 
 **Expected result:** Timestamped archive containing source files.
 
-<!-- ![Execute Backup Manually](screenshots/07-step.png) -->
-
 ## Step 8 - Verify Backup Logs
 
 Inspect the log.
@@ -184,8 +170,6 @@ cat /var/log/backup/backup.log
 ```
 
 **Expected result:** Start time, SUCCESS message and completion time.
-
-<!-- ![Verify Backup Logs](screenshots/08-step.png) -->
 
 ## Step 9 - Test Backup Restoration
 
@@ -201,8 +185,6 @@ cat /tmp/backup-restore/source/linux.txt
 
 **Expected result:** Rocky Linux Administration.
 
-<!-- ![Test Backup Restoration](screenshots/09-step.png) -->
-
 ## Step 10 - Configure Cron Service
 
 Start and enable the scheduler. Press q to exit status.
@@ -214,8 +196,6 @@ systemctl status crond
 
 **Expected result:** active (running).
 
-<!-- ![Configure Cron Service](screenshots/10-step.png) -->
-
 ## Step 11 - Schedule Automatic Backups
 
 Run `crontab -e` as root and add the following line, preserving unrelated jobs. Schedule uses server local time.
@@ -225,8 +205,6 @@ Run `crontab -e` as root and add the following line, preserving unrelated jobs. 
 ```
 
 **Expected result:** Verify with `crontab -l`.
-
-<!-- ![Schedule Automatic Backups](screenshots/11-step.png) -->
 
 ## Step 12 - Test Automatic Cron Execution
 
@@ -251,8 +229,6 @@ Restore the daily entry using `crontab -e`:
 
 Verify with `crontab -l`.
 
-<!-- ![Test Automatic Cron Execution](screenshots/12-step.png) -->
-
 ## Step 13 - Test Automatic Backup Retention
 
 Create a dummy old archive in the dedicated lab directory, then run the script to trigger retention. Do not run against production backups.
@@ -266,8 +242,6 @@ test ! -e /backup/archives/backup_old.tar.gz && echo "Old dummy archive removed"
 
 **Expected result:** Old dummy archive removed. GNU find -mtime +7 matches files at least eight full 24-hour periods old.
 
-<!-- ![Test Automatic Backup Retention](screenshots/13-step.png) -->
-
 ## Step 14 - Verify Backup Integrity
 
 Check compressed archives.
@@ -280,8 +254,6 @@ done
 ```
 
 **Expected result:** Backup integrity: OK for each archive.
-
-<!-- ![Verify Backup Integrity](screenshots/14-step.png) -->
 
 ## Step 15 - Final Verification
 
@@ -299,8 +271,6 @@ gzip -t "$LATEST" && echo "Backup is valid"
 ```
 
 **Expected result:** Active scheduler, daily schedule, restored files and valid archive.
-
-<!-- ![Final Verification](screenshots/15-step.png) -->
 
 ## Installation Complete
 
